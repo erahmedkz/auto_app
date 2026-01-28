@@ -1,0 +1,178 @@
+{
+  "@@locale": "en",
+  
+  "appTitle": "AutoMarket",
+  "@appTitle": {
+    "description": "Application title"
+  },
+
+  "homeTitle": "Home",
+  "searchTitle": "Search",
+  "favoritesTitle": "Favorites",
+  "chatTitle": "Chat",
+  "profileTitle": "Profile",
+
+  "login": "Login",
+  "logout": "Logout",
+  "register": "Register",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "forgotPassword": "Forgot Password?",
+  "resetPassword": "Reset Password",
+
+  "signInWithGoogle": "Sign in with Google",
+  "signInWithApple": "Sign in with Apple",
+  "signInWithPhone": "Sign in with Phone",
+
+  "addListing": "Add Listing",
+  "editListing": "Edit Listing",
+  "deleteListing": "Delete",
+  "myListings": "My Listings",
+  
+  "brand": "Brand",
+  "model": "Model",
+  "year": "Year",
+  "price": "Price",
+  "mileage": "Mileage",
+  "engineVolume": "Engine Volume",
+  "transmission": "Transmission",
+  "bodyType": "Body Type",
+  "color": "Color",
+  "condition": "Condition",
+  "description": "Description",
+  "location": "Location",
+  "phoneNumber": "Phone Number",
+  
+  "transmissionManual": "Manual",
+  "transmissionAutomatic": "Automatic",
+  "transmissionCVT": "CVT",
+  "transmissionRobot": "Robot",
+  
+  "bodySedan": "Sedan",
+  "bodySUV": "SUV",
+  "bodyHatchback": "Hatchback",
+  "bodyCoupe": "Coupe",
+  "bodyMinivan": "Minivan",
+  "bodyPickup": "Pickup",
+  "bodyUniversal": "Wagon",
+  
+  "fuelPetrol": "Petrol",
+  "fuelDiesel": "Diesel",
+  "fuelElectric": "Electric",
+  "fuelHybrid": "Hybrid",
+  "fuelGas": "Gas",
+  
+  "driveTypeFWD": "FWD",
+  "driveTypeRWD": "RWD",
+  "driveTypeAWD": "AWD",
+  
+  "conditionNew": "New",
+  "conditionUsed": "Used",
+  "conditionDamaged": "Damaged",
+  
+  "search": "Search",
+  "filter": "Filter",
+  "sort": "Sort",
+  "sortByPriceAsc": "Price (Low to High)",
+  "sortByPriceDesc": "Price (High to Low)",
+  "sortByDateAsc": "Date (Old First)",
+  "sortByDateDesc": "Date (New First)",
+  "sortByMileageAsc": "Mileage (Low to High)",
+  "sortByMileageDesc": "Mileage (High to Low)",
+  
+  "priceFrom": "Price From",
+  "priceTo": "Price To",
+  "yearFrom": "Year From",
+  "yearTo": "Year To",
+  "mileageFrom": "Mileage From",
+  "mileageTo": "Mileage To",
+  
+  "apply": "Apply",
+  "reset": "Reset",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "share": "Share",
+  "call": "Call",
+  "message": "Message",
+  "addToFavorites": "Add to Favorites",
+  "removeFromFavorites": "Remove from Favorites",
+  
+  "noResults": "No Results",
+  "loading": "Loading...",
+  "error": "Error",
+  "tryAgain": "Try Again",
+  "networkError": "Network Error",
+  "serverError": "Server Error",
+  
+  "selectBrand": "Select Brand",
+  "selectModel": "Select Model",
+  "selectCity": "Select City",
+  "selectCategory": "Select Category",
+  
+  "required": "Required field",
+  "invalidEmail": "Invalid email",
+  "passwordTooShort": "Password too short",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "invalidPhoneNumber": "Invalid phone number",
+  
+  "uploadPhotos": "Upload Photos",
+  "takePhoto": "Take Photo",
+  "chooseFromGallery": "Choose from Gallery",
+  "mainPhoto": "Main Photo",
+  "additionalPhotos": "Additional Photos",
+  "maxPhotos": "Maximum {count} photos",
+  "@maxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "online": "Online",
+  "offline": "Offline",
+  "lastSeen": "Last seen {time}",
+  "@lastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "typing": "Typing...",
+  "sendMessage": "Send Message",
+  "typeMessage": "Type a message",
+  
+  "notifications": "Notifications",
+  "newMessage": "New Message",
+  "priceReduced": "Price Reduced",
+  "newListingInCategory": "New Listing in Category",
+  
+  "settings": "Settings",
+  "language": "Language",
+  "darkMode": "Dark Mode",
+  "pushNotifications": "Push Notifications",
+  "emailNotifications": "Email Notifications",
+  "privacy": "Privacy",
+  "terms": "Terms of Service",
+  "about": "About",
+  "version": "Version",
+  "rateApp": "Rate App",
+  "support": "Support",
+  
+  "welcomeBack": "Welcome Back!",
+  "createAccount": "Create Account",
+  "continueAsGuest": "Continue as Guest",
+  
+  "popularBrands": "Popular Brands",
+  "recentlyViewed": "Recently Viewed",
+  "specialOffers": "Special Offers",
+  "recommendedForYou": "Recommended for You",
+  
+  "name": "Name",
+  "phone": "Phone number",
+  "search_nav": "Search"
+}

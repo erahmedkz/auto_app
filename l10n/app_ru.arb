@@ -1,0 +1,178 @@
+{
+  "@@locale": "ru",
+  
+  "appTitle": "АвтоМаркет",
+  "@appTitle": {
+    "description": "Название приложения"
+  },
+
+  "homeTitle": "Главная",
+  "searchTitle": "Поиск",
+  "favoritesTitle": "Избранное",
+  "chatTitle": "Чат",
+  "profileTitle": "Профиль",
+
+  "login": "Войти",
+  "logout": "Выйти",
+  "register": "Регистрация",
+  "email": "Электронная почта",
+  "password": "Пароль",
+  "confirmPassword": "Подтвердите пароль",
+  "forgotPassword": "Забыли пароль?",
+  "resetPassword": "Сбросить пароль",
+
+  "signInWithGoogle": "Войти через Google",
+  "signInWithApple": "Войти через Apple",
+  "signInWithPhone": "Войти по номеру телефона",
+
+  "addListing": "Добавить объявление",
+  "editListing": "Редактировать",
+  "deleteListing": "Удалить",
+  "myListings": "Мои объявления",
+  
+  "brand": "Марка",
+  "model": "Модель",
+  "year": "Год",
+  "price": "Цена",
+  "mileage": "Пробег",
+  "engineVolume": "Объем двигателя",
+  "transmission": "Коробка передач",
+  "bodyType": "Тип кузова",
+  "color": "Цвет",
+  "condition": "Состояние",
+  "description": "Описание",
+  "location": "Местоположение",
+  "phoneNumber": "Номер телефона",
+  
+  "transmissionManual": "Механика",
+  "transmissionAutomatic": "Автомат",
+  "transmissionCVT": "Вариатор",
+  "transmissionRobot": "Робот",
+  
+  "bodySedan": "Седан",
+  "bodySUV": "Внедорожник",
+  "bodyHatchback": "Хэтчбек",
+  "bodyCoupe": "Купе",
+  "bodyMinivan": "Минивэн",
+  "bodyPickup": "Пикап",
+  "bodyUniversal": "Универсал",
+  
+  "fuelPetrol": "Бензин",
+  "fuelDiesel": "Дизель",
+  "fuelElectric": "Электро",
+  "fuelHybrid": "Гибрид",
+  "fuelGas": "Газ",
+  
+  "driveTypeFWD": "Передний",
+  "driveTypeRWD": "Задний",
+  "driveTypeAWD": "Полный",
+  
+  "conditionNew": "Новый",
+  "conditionUsed": "Б/У",
+  "conditionDamaged": "Битый",
+  
+  "search": "Поиск",
+  "filter": "Фильтр",
+  "sort": "Сортировка",
+  "sortByPriceAsc": "По цене (возр.)",
+  "sortByPriceDesc": "По цене (убыв.)",
+  "sortByDateAsc": "Сначала старые",
+  "sortByDateDesc": "Сначала новые",
+  "sortByMileageAsc": "По пробегу (возр.)",
+  "sortByMileageDesc": "По пробегу (убыв.)",
+  
+  "priceFrom": "Цена от",
+  "priceTo": "Цена до",
+  "yearFrom": "Год от",
+  "yearTo": "Год до",
+  "mileageFrom": "Пробег от",
+  "mileageTo": "Пробег до",
+  
+  "apply": "Применить",
+  "reset": "Сбросить",
+  "cancel": "Отмена",
+  "save": "Сохранить",
+  "edit": "Редактировать",
+  "delete": "Удалить",
+  "share": "Поделиться",
+  "call": "Позвонить",
+  "message": "Написать",
+  "addToFavorites": "В избранное",
+  "removeFromFavorites": "Удалить из избранного",
+  
+  "noResults": "Нет результатов",
+  "loading": "Загрузка...",
+  "error": "Ошибка",
+  "tryAgain": "Попробовать снова",
+  "networkError": "Ошибка сети",
+  "serverError": "Ошибка сервера",
+  
+  "selectBrand": "Выберите марку",
+  "selectModel": "Выберите модель",
+  "selectCity": "Выберите город",
+  "selectCategory": "Выберите категорию",
+  
+  "required": "Обязательное поле",
+  "invalidEmail": "Неверный email",
+  "passwordTooShort": "Пароль слишком короткий",
+  "passwordsDoNotMatch": "Пароли не совпадают",
+  "invalidPhoneNumber": "Неверный номер телефона",
+  
+  "uploadPhotos": "Загрузить фото",
+  "takePhoto": "Сделать фото",
+  "chooseFromGallery": "Выбрать из галереи",
+  "mainPhoto": "Главное фото",
+  "additionalPhotos": "Дополнительные фото",
+  "maxPhotos": "Максимум {count} фото",
+  "@maxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "online": "В сети",
+  "offline": "Не в сети",
+  "lastSeen": "Был(а) {time}",
+  "@lastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "typing": "Печатает...",
+  "sendMessage": "Отправить сообщение",
+  "typeMessage": "Введите сообщение",
+  
+  "notifications": "Уведомления",
+  "newMessage": "Новое сообщение",
+  "priceReduced": "Цена снижена",
+  "newListingInCategory": "Новое объявление в категории",
+  
+  "settings": "Настройки",
+  "language": "Язык",
+  "darkMode": "Темная тема",
+  "pushNotifications": "Push-уведомления",
+  "emailNotifications": "Email-уведомления",
+  "privacy": "Конфиденциальность",
+  "terms": "Условия использования",
+  "about": "О приложении",
+  "version": "Версия",
+  "rateApp": "Оценить приложение",
+  "support": "Поддержка",
+  
+  "welcomeBack": "С возвращением!",
+  "createAccount": "Создать аккаунт",
+  "continueAsGuest": "Продолжить как гость",
+  
+  "popularBrands": "Популярные марки",
+  "recentlyViewed": "Недавно просмотренные",
+  "specialOffers": "Специальные предложения",
+  "recommendedForYou": "Рекомендуем вам",
+  
+  "name": "Имя",
+  "phone": "Номер телефона",
+  "search_nav": "Поиск"
+}

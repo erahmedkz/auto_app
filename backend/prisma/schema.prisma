@@ -1,0 +1,204 @@
+// =============================================
+// Prisma Schema for Auto Marketplace
+// =============================================
+// Современный ORM для TypeScript/JavaScript
+// Миграции, типизация, автокомплит
+// =============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Users
+// ============================================
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  name          String
+  surname       String?
+  phone         String?   @unique
+  photoUrl      String?   @map("photo_url")
+  city          String?
+  isVerified    Boolean   @default(false) @map("is_verified")
+  isDealer      Boolean   @default(false) @map("is_dealer")
+  dealerName    String?   @map("dealer_name")
+  rating        Decimal   @default(0) @db.Decimal(3, 2)
+  totalAds      Int       @default(0) @map("total_ads")
+  activeAds     Int       @default(0) @map("active_ads")
+  soldCars      Int       @default(0) @map("sold_cars")
+  responseRate  Int       @default(0) @map("response_rate")
+  avgResponseTime Int?    @map("avg_response_time")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  lastLoginAt   DateTime? @map("last_login_at")
+
+  // Relations
+  cars            Car[]
+  favorites       Favorite[]
+  sentMessages    Message[]         @relation("SentMessages")
+  chatParticipations ChatParticipant[]
+  savedSearches   SavedSearch[]
+  refreshTokens   RefreshToken[]
+
+  @@map("users")
+}
+
+// ============================================
+// Cars
+// ============================================
+model Car {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  brand           String
+  model           String
+  year            Int
+  price           Decimal   @db.Decimal(15, 2)
+  mileage         Int       @default(0)
+  engineVolume    Decimal?  @map("engine_volume") @db.Decimal(3, 1)
+  transmission    String    @default("automatic")
+  bodyType        String    @default("sedan") @map("body_type")
+  fuelType        String    @default("petrol") @map("fuel_type")
+  driveType       String    @default("fwd") @map("drive_type")
+  color           String?
+  condition       String    @default("used")
+  description     String
+  location        String?
+  city            String
+  phoneNumber     String    @map("phone_number")
+  imageUrls       String[]  @default([]) @map("image_urls")
+  mainImageUrl    String    @map("main_image_url")
+  isActive        Boolean   @default(true) @map("is_active")
+  isFeatured      Boolean   @default(false) @map("is_featured")
+  viewsCount      Int       @default(0) @map("views_count")
+  vin             String?
+  plateNumber     String?   @map("plate_number")
+  owners          Int?
+  hasAccident     Boolean   @default(false) @map("has_accident")
+  isExchangePossible Boolean @default(false) @map("is_exchange_possible")
+  isCreditPossible Boolean   @default(false) @map("is_credit_possible")
+  features        Json?
+  technicalInspection DateTime? @map("technical_inspection")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  favorites       Favorite[]
+
+  @@index([brand])
+  @@index([city])
+  @@index([price])
+  @@index([year])
+  @@index([createdAt])
+  @@index([isActive, isFeatured])
+  @@map("cars")
+}
+
+// ============================================
+// Favorites
+// ============================================
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  carId     String   @map("car_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, carId])
+  @@map("favorites")
+}
+
+// ============================================
+// Chats
+// ============================================
+model Chat {
+  id          String    @id @default(uuid())
+  carId       String?   @map("car_id")
+  lastMessage String?   @map("last_message")
+  lastMessageAt DateTime? @map("last_message_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  participants ChatParticipant[]
+  messages     Message[]
+
+  @@map("chats")
+}
+
+model ChatParticipant {
+  id          String   @id @default(uuid())
+  chatId      String   @map("chat_id")
+  userId      String   @map("user_id")
+  unreadCount Int      @default(0) @map("unread_count")
+  joinedAt    DateTime @default(now()) @map("joined_at")
+
+  // Relations
+  chat        Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([chatId, userId])
+  @@map("chat_participants")
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  chatId    String   @map("chat_id")
+  senderId  String   @map("sender_id")
+  content   String
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  chat      Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  sender    User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([chatId, createdAt])
+  @@map("messages")
+}
+
+// ============================================
+// Saved Searches
+// ============================================
+model SavedSearch {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  name        String
+  filters     Json
+  notifyEmail Boolean  @default(false) @map("notify_email")
+  notifyPush  Boolean  @default(true) @map("notify_push")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("saved_searches")
+}
+
+// ============================================
+// Refresh Tokens
+// ============================================
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  token     String   @unique
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}

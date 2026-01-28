@@ -1,0 +1,40 @@
+# Build output
+build/
+.dart_tool/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Dependencies (will be fetched in container)
+.packages
+.pub-cache/
+.pub/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+docs/
+*.md
+
+# Scripts
+scripts/
+
+# Test files
+test/
+integration_test/
+
+# Misc
+*.log
+*.bak
+temp_backup/
+
+# Platform specific (not needed for web)
+android/
+ios/
+macos/
+windows/
+linux/

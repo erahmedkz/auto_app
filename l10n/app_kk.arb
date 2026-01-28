@@ -1,0 +1,178 @@
+{
+  "@@locale": "kk",
+  
+  "appTitle": "АвтоМаркет",
+  "@appTitle": {
+    "description": "Қосымша атауы"
+  },
+
+  "homeTitle": "Басты бет",
+  "searchTitle": "Іздеу",
+  "favoritesTitle": "Таңдаулы",
+  "chatTitle": "Чат",
+  "profileTitle": "Профиль",
+
+  "login": "Кіру",
+  "logout": "Шығу",
+  "register": "Тіркелу",
+  "email": "Электрондық пошта",
+  "password": "Құпия сөз",
+  "confirmPassword": "Құпия сөзді растаңыз",
+  "forgotPassword": "Құпия сөзді ұмыттыңыз ба?",
+  "resetPassword": "Құпия сөзді қалпына келтіру",
+
+  "signInWithGoogle": "Google арқылы кіру",
+  "signInWithApple": "Apple арқылы кіру",
+  "signInWithPhone": "Телефон арқылы кіру",
+
+  "addListing": "Хабарландыру қосу",
+  "editListing": "Өңдеу",
+  "deleteListing": "Жою",
+  "myListings": "Менің хабарландыруларым",
+  
+  "brand": "Маркасы",
+  "model": "Моделі",
+  "year": "Жылы",
+  "price": "Бағасы",
+  "mileage": "Жүрісі",
+  "engineVolume": "Қозғалтқыш көлемі",
+  "transmission": "Беріліс қорабы",
+  "bodyType": "Кузов түрі",
+  "color": "Түсі",
+  "condition": "Жағдайы",
+  "description": "Сипаттамасы",
+  "location": "Орналасуы",
+  "phoneNumber": "Телефон нөмірі",
+  
+  "transmissionManual": "Механика",
+  "transmissionAutomatic": "Автомат",
+  "transmissionCVT": "Вариатор",
+  "transmissionRobot": "Робот",
+  
+  "bodySedan": "Седан",
+  "bodySUV": "Жолталғыш",
+  "bodyHatchback": "Хэтчбек",
+  "bodyCoupe": "Купе",
+  "bodyMinivan": "Минивэн",
+  "bodyPickup": "Пикап",
+  "bodyUniversal": "Универсал",
+  
+  "fuelPetrol": "Бензин",
+  "fuelDiesel": "Дизель",
+  "fuelElectric": "Электр",
+  "fuelHybrid": "Гибрид",
+  "fuelGas": "Газ",
+  
+  "driveTypeFWD": "Алдыңғы",
+  "driveTypeRWD": "Артқы",
+  "driveTypeAWD": "Толық",
+  
+  "conditionNew": "Жаңа",
+  "conditionUsed": "Қолданылған",
+  "conditionDamaged": "Зақымдалған",
+  
+  "search": "Іздеу",
+  "filter": "Сүзгі",
+  "sort": "Сұрыптау",
+  "sortByPriceAsc": "Баға бойынша (өсуі)",
+  "sortByPriceDesc": "Баға бойынша (кемуі)",
+  "sortByDateAsc": "Алдымен ескі",
+  "sortByDateDesc": "Алдымен жаңа",
+  "sortByMileageAsc": "Жүріс бойынша (өсуі)",
+  "sortByMileageDesc": "Жүріс бойынша (кемуі)",
+  
+  "priceFrom": "Бағасы бастап",
+  "priceTo": "Бағасы дейін",
+  "yearFrom": "Жылы бастап",
+  "yearTo": "Жылы дейін",
+  "mileageFrom": "Жүрісі бастап",
+  "mileageTo": "Жүрісі дейін",
+  
+  "apply": "Қолдану",
+  "reset": "Тастау",
+  "cancel": "Болдырмау",
+  "save": "Сақтау",
+  "edit": "Өңдеу",
+  "delete": "Жою",
+  "share": "Бөлісу",
+  "call": "Қоңырау шалу",
+  "message": "Хабарлама",
+  "addToFavorites": "Таңдаулыға қосу",
+  "removeFromFavorites": "Таңдаулыдан алып тастау",
+  
+  "noResults": "Нәтиже жоқ",
+  "loading": "Жүктелуде...",
+  "error": "Қате",
+  "tryAgain": "Қайта көріңіз",
+  "networkError": "Желі қатесі",
+  "serverError": "Сервер қатесі",
+  
+  "selectBrand": "Марканы таңдаңыз",
+  "selectModel": "Модельді таңдаңыз",
+  "selectCity": "Қаланы таңдаңыз",
+  "selectCategory": "Санатты таңдаңыз",
+  
+  "required": "Міндетті өріс",
+  "invalidEmail": "Қате email",
+  "passwordTooShort": "Құпия сөз тым қысқа",
+  "passwordsDoNotMatch": "Құпия сөздер сәйкес келмейді",
+  "invalidPhoneNumber": "Қате телефон нөмірі",
+  
+  "uploadPhotos": "Фото жүктеу",
+  "takePhoto": "Фото түсіру",
+  "chooseFromGallery": "Галереядан таңдау",
+  "mainPhoto": "Басты фото",
+  "additionalPhotos": "Қосымша фотолар",
+  "maxPhotos": "Ең көбі {count} фото",
+  "@maxPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "online": "Желіде",
+  "offline": "Желіде емес",
+  "lastSeen": "Соңғы рет {time}",
+  "@lastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "typing": "Теруде...",
+  "sendMessage": "Хабарлама жіберу",
+  "typeMessage": "Хабарлама жазыңыз",
+  
+  "notifications": "Хабарландырулар",
+  "newMessage": "Жаңа хабарлама",
+  "priceReduced": "Баға төмендетілді",
+  "newListingInCategory": "Санатта жаңа хабарландыру",
+  
+  "settings": "Баптаулар",
+  "language": "Тіл",
+  "darkMode": "Қараңғы тақырып",
+  "pushNotifications": "Push-хабарландырулар",
+  "emailNotifications": "Email-хабарландырулар",
+  "privacy": "Құпиялық",
+  "terms": "Пайдалану шарттары",
+  "about": "Қосымша туралы",
+  "version": "Нұсқа",
+  "rateApp": "Қосымшаны бағалау",
+  "support": "Қолдау",
+  
+  "welcomeBack": "Қайта келдіңіз!",
+  "createAccount": "Аккаунт жасау",
+  "continueAsGuest": "Қонақ ретінде жалғастыру",
+  
+  "popularBrands": "Танымал маркалар",
+  "recentlyViewed": "Жақында қаралған",
+  "specialOffers": "Арнайы ұсыныстар",
+  "recommendedForYou": "Сізге ұсынамыз",
+  
+  "name": "Аты",
+  "phone": "Телефон нөмірі",
+  "search_nav": "Іздеу"
+}

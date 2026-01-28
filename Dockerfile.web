@@ -1,0 +1,41 @@
+# ============================================
+# Auto Marketplace - Flutter Web Dockerfile
+# ============================================
+# Multi-stage build for production web deployment
+# ============================================
+
+# Stage 1: Build Flutter Web
+FROM ghcr.io/cirruslabs/flutter:3.22.0 AS builder
+
+WORKDIR /app
+
+# Copy pubspec files first for better caching
+COPY pubspec.yaml pubspec.lock ./
+
+# Get dependencies
+RUN flutter pub get
+
+# Copy the rest of the application
+COPY . .
+
+# Build for web release
+RUN flutter build web --release --dart-define=API_BASE_URL=${API_BASE_URL:-http://localhost:3000}
+
+# Stage 2: Serve with Nginx
+FROM nginx:alpine
+
+# Copy custom nginx configuration
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+
+# Copy built web files
+COPY --from=builder /app/build/web /usr/share/nginx/html
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget --quiet --tries=1 --spider http://localhost/health || exit 1
+
+# Expose port
+EXPOSE 80
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

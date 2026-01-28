@@ -1,0 +1,118 @@
+# ============================================
+# Auto Marketplace - Docker Compose
+# ============================================
+# ОПЕРАЦИЯ "НЕЗАВИСИМОСТЬ" - Свой PostgreSQL склад
+# Главнокомандующий утвердил!
+# ============================================
+
+version: '3.8'
+
+services:
+  # =========================================
+  # PostgreSQL Database - Главный Склад
+  # =========================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: auto-marketplace-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-12345}
+      POSTGRES_DB: auto_marketplace
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d auto_marketplace" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - auto-network
+
+  # =========================================
+  # Backend API - Командный Центр
+  # =========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: auto-marketplace-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-12345}@postgres:5432/auto_marketplace
+      JWT_SECRET: ${JWT_SECRET:-AutoMarketplaceSecret2026!}
+      PORT: 3002
+      BASE_URL: http://localhost:3002
+    ports:
+      - "3002:3002"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3002/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - auto-network
+
+  # =========================================
+  # pgAdmin - Управление Складом (опционально)
+  # =========================================
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: auto-marketplace-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@automarket.kz
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-AdminPanel2026!}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    profiles:
+      - admin
+    networks:
+      - auto-network
+
+  # =========================================
+  # Flutter Web - Фронтенд (Production)
+  # =========================================
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: auto-marketplace-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    profiles:
+      - production
+    networks:
+      - auto-network
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  uploads_data:
+    driver: local
+
+networks:
+  auto-network:
+    driver: bridge
